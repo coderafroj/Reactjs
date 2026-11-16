@@ -23,7 +23,7 @@ function Currency(){
     
     return(
         <div style={{backgroundImage:`url('${bg}')`}} className='w-full h-screen bg-center bg-cover flex justify-center items-center flex-wrap'>
-            <h2 className='bg-red-500'>h</h2>
+          
             <div className='w-full'>
                 <div className='w-full max-w-md mx-auto bg-white/30 px-4 py-5 rounded-2xl border backdrop-blur-xs border-gray-60'>
                     <form onSubmit={(e)=>{

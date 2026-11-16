@@ -1,4 +1,4 @@
-import useCurrency from "../Hooks/UseCurrency"
+
 
 
 function Input({
@@ -18,7 +18,7 @@ function Input({
         <div className="bg-white p-3 rounded-lg text-sm flex">
             <div className="w-1/2 flex justify-start flex-wrap">
                 <label className="inline-block text-black/40 mb-2" htmlFor="t">{lable}</label>
-                <input type="text"placeholder="currency" className="w-full bg-transparent outline-none border-none"
+                <input type="text"placeholder="0" className="w-full bg-transparent outline-none border-none"
                 value={amount}
                 onChange={(e)=>amountChange && amountChange(Number(e.target.value))}
                 />
