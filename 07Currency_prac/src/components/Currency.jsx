@@ -4,30 +4,32 @@ import useCurrency from '../useCurrency'
 import { useEffect, useState } from 'react'
 function Currency(){
     const [amount,setAmount]=useState("")
-    let [convertedAmount,setConvertedAmount]=useState("")
     const [to,setTo]=useState('inr')
     const [from,setFrom]=useState('usd')
-    let currencyInfo=useCurrency(from)
-    let options=Object.keys(currencyInfo)
+    let [convertedAmount,serConvertedAmount]=useState("")
+    let CurrencyInfo=useCurrency(from)
+    let options=Object.keys(CurrencyInfo)
     const swap=()=>{
-        setTo(from)
         setFrom(to)
+        setTo(from)
         setAmount(convertedAmount)
-        // setConvertedAmount(amount)
+        serConvertedAmount(amount)
     }
-    let rate=currencyInfo[to]
-    console.log(currencyInfo);
+    console.log(CurrencyInfo);
     
+   
+      const convert=()=>{
+        serConvertedAmount(amount*CurrencyInfo[to])
+    }
+    useEffect(()=>{
+        convert()
+    },[amount,to,CurrencyInfo])
+   
+   
+    
+   
 
-    
-    // const convert=()=>{
-    //     setConvertedAmount(amount*currencyInfo[to])
-    // }
-    convertedAmount=amount!=="" && rate ?amount*rate.toFixed():"fuck"
-    // useEffect(()=>{
-    //     convert()
-    // },[amount])
-    
+   
 
 
     return(
@@ -41,12 +43,14 @@ function Currency(){
                     }}>
                         <div>
                             <Input
-                                amount={amount}
-                                amountChange={(c)=>setAmount(c)}
-                                label='from'
-                                currencyChange={(c)=>setFrom(c)}
-                                selectCurrency={from}
-                                currencyOptions={options}
+                            label="from"
+                            amount={amount}
+                            currencyOptions={options}
+                            currencyChange={(e)=>setFrom(e)}
+                            amountChange={(e)=>setAmount(e)}
+                            selectCurrency={from}
+
+                                
 
 
                             />
@@ -57,13 +61,12 @@ function Currency(){
                         </div>
                         <div>
                             <Input
+                            label="to"
                             amount={convertedAmount}
-                            label='to'
-                            // amountChange={(a)=>setConvertedAmount(a)}
-                            currencyChange={(c)=>setTo(c)}
-                            amountDisable={true}
                             currencyOptions={options}
+                            currencyChange={(e)=>setTo(e)}
                             selectCurrency={to}
+                            
                             />
                         </div>
                         <button className='w-full bg-blue-400 rounded-lg mt-3 py-1 text-white uppercase '>convert {from.toUpperCase()} To {to.toLowerCase()}</button>
